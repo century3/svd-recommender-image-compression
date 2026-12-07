@@ -124,7 +124,7 @@ $$
 - $V$ 的列是 $A^\top A$ 的特征向量，$U$ 的列是 $AA^\top$ 的特征向量；
 - 奇异值与特征值的关系：$\sigma_i=\sqrt{\lambda_i(A^\top A)}$。
 
-$A^\top A$ 对称半正定（$\mathbf x^\top A^\top A\mathbf x=\|A\mathbf x\|^2\ge0$），所以特征值非负、可开方，特征向量可取成正交归一。
+$A^\top A$ 对称半正定（$\mathbf x^\top A^\top A\mathbf x=\Vert A\mathbf x\Vert^2\ge0$），所以特征值非负、可开方，特征向量可取成正交归一。
 
 **构造步骤**：
 
@@ -134,7 +134,11 @@ $A^\top A$ 对称半正定（$\mathbf x^\top A^\top A\mathbf x=\|A\mathbf x\|^2\
 
 ### 手算例子
 
-$A=\begin{pmatrix}4&0\\3&-5\end{pmatrix}$。
+取矩阵
+
+$$
+A=\begin{pmatrix}4&0\\3&-5\end{pmatrix}
+$$
 
 $$
 A^\top A=\begin{pmatrix}25&-15\\-15&25\end{pmatrix}
@@ -177,12 +181,12 @@ $$
 **Eckart–Young 定理**：在所有秩不超过 $k$ 的矩阵中，$A_k$ 是 Frobenius 范数下最接近 $A$ 的那一个：
 
 $$
-\min_{\mathrm{rank}(B)\le k}\|A-B\|_F=\|A-A_k\|_F=\sqrt{\sigma_{k+1}^2+\dots+\sigma_r^2}
+\min_{\mathrm{rank}(B)\le k}\Vert A-B\Vert_F=\Vert A-A_k\Vert_F=\sqrt{\sigma_{k+1}^2+\dots+\sigma_r^2}
 $$
 
-**误差公式的推导**：$A-A_k=\sum_{i>k}\sigma_i\mathbf u_i\mathbf v_i^\top$。由 $\mathbf u_i$、$\mathbf v_j$ 的正交归一性，$\|\cdot\|_F^2=\mathrm{tr}\big((A-A_k)^\top(A-A_k)\big)$ 中的交叉项全部为 0，只剩 $\sum_{i>k}\sigma_i^2$。
+**误差公式的推导**：$A-A_k=\sum_{i>k}\sigma_i\mathbf u_i\mathbf v_i^\top$。由 $\mathbf u_i$、$\mathbf v_j$ 的正交归一性，$\Vert\cdot\Vert_F^2=\mathrm{tr}\big((A-A_k)^\top(A-A_k)\big)$ 中的交叉项全部为 0，只剩 $\sum_{i>k}\sigma_i^2$。
 
-**最优性的要点**：$\|A\|_F^2=\sum_i\sigma_i^2$（因为 $\mathrm{tr}(A^\top A)=\mathrm{tr}(V\Sigma^\top\Sigma V^\top)=\sum\sigma_i^2$），所以"保留能量"为 $\sum_{i\le k}\sigma_i^2/\sum_i\sigma_i^2$。秩 $k$ 矩阵的列空间只有 $k$ 维，在 $A$ 的奇异值递减的前提下，能最多捕获的能量就是前 $k$ 个 $\sigma_i^2$。
+**最优性的要点**：$\Vert A\Vert_F^2=\sum_i\sigma_i^2$（因为 $\mathrm{tr}(A^\top A)=\mathrm{tr}(V\Sigma^\top\Sigma V^\top)=\sum\sigma_i^2$），所以"保留能量"为 $\sum_{i\le k}\sigma_i^2/\sum_i\sigma_i^2$。秩 $k$ 矩阵的列空间只有 $k$ 维，在 $A$ 的奇异值递减的前提下，能最多捕获的能量就是前 $k$ 个 $\sigma_i^2$。
 
 ### 能量占比（怎么选 k）
 
@@ -230,9 +234,9 @@ $$
 
 | 函数 | 公式 | 取值范围 |
 |---|---|---|
-| `ecludSim` | $\dfrac{1}{1+\|\mathbf a-\mathbf b\|}$ | (0, 1] |
+| `ecludSim` | $\dfrac{1}{1+\Vert\mathbf a-\mathbf b\Vert}$ | (0, 1] |
 | `pearsSim` | $0.5+0.5\,\rho(\mathbf a,\mathbf b)$ | [0, 1] |
-| `cosSim` | $0.5+0.5\,\dfrac{\mathbf a^\top\mathbf b}{\|\mathbf a\|\|\mathbf b\|}$ | [0, 1] |
+| `cosSim` | $0.5+0.5\,\dfrac{\mathbf a^\top\mathbf b}{\Vert\mathbf a\Vert\,\Vert\mathbf b\Vert}$ | [0, 1] |
 
 余弦相似度 $\cos\theta\in[-1,1]$，加 0.5 乘 0.5 是线性映射到 [0, 1]。它只看方向、不看长度：
 
@@ -294,13 +298,18 @@ $$
 
 每一行是一个物品的 4 维坐标。
 
-**证明 $M^\top U_4\Sigma_4^{-1}=V_4$**（$V_4$ 为 $V$ 的前 4 列）：
+**证明 $M^\top U_4\Sigma_4^{-1}=V_4$**（$V_4$ 为 $V$ 的前 4 列）。先记两个分块矩阵：
+
+$$
+E=\begin{pmatrix}I_4\\0\end{pmatrix}\ (7\times4),\qquad
+T=\begin{pmatrix}\Sigma_4\\0\end{pmatrix}\ (5\times4)
+$$
 
 1. 转置：$M^\top=(U\Sigma V^\top)^\top=V\Sigma^\top U^\top$，所以
    $M^\top U_4\Sigma_4^{-1}=V\,\Sigma^\top\,U^\top U_4\,\Sigma_4^{-1}$。
-2. $U$ 的列正交归一，$U^\top U=I$，所以 $U^\top U_4=\begin{pmatrix}I_4\\0\end{pmatrix}$（$I$ 的前 4 列）。
-3. 左乘 $\Sigma^\top$ 取出它的前 4 列：$\Sigma^\top\begin{pmatrix}I_4\\0\end{pmatrix}=\begin{pmatrix}\Sigma_4\\0\end{pmatrix}$。
-4. 左乘 $V$，只有 $V$ 的前 4 列参与：$V\begin{pmatrix}\Sigma_4\\0\end{pmatrix}=V_4\Sigma_4$。
+2. $U$ 的列正交归一，$U^\top U=I$，所以 $U^\top U_4=E$（即 $I$ 的前 4 列）。
+3. 左乘 $\Sigma^\top$ 取出它的前 4 列：$\Sigma^\top E=T$。
+4. 左乘 $V$，只有 $V$ 的前 4 列参与：$VT=V_4\Sigma_4$。
 5. 右乘 $\Sigma_4^{-1}$：$V_4\Sigma_4\Sigma_4^{-1}=V_4$。
 
 条件：$\Sigma_4$ 可逆，即前 4 个奇异值都不为 0。
@@ -336,7 +345,7 @@ $$
 2. 取前 $k$ 个：$A_k=U_k\Sigma_kV_k^\top$；
 3. 按阈值 0.8 把 $A_k$ 的元素二值化后显示。
 
-总能量 $\|A\|_F^2=\sum\sigma_i^2$，重构的均方误差由被丢弃的奇异值决定（第 4 节）。数字 0 的细节边缘对应较小的奇异值，因此 $k$ 太小时只能保留粗轮廓。
+总能量 $\Vert A\Vert_F^2=\sum\sigma_i^2$，重构的均方误差由被丢弃的奇异值决定（第 4 节）。数字 0 的细节边缘对应较小的奇异值，因此 $k$ 太小时只能保留粗轮廓。
 
 ## 9. 代码与公式对照
 
